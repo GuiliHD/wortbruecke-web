@@ -238,3 +238,220 @@ input.k.tipp{background:var(--tipp)}
 }
 
 .seite h2.ohne-linie{border:0;margin-top:0;padding-top:0}
+
+/* Wortbrücke – Figur und Animationen der Startseite. Nur transform/opacity; bei „Bewegung reduzieren“ steht alles still. */
+/* ---------- Figur ---------- */
+.figur{display:block;position:relative;flex:none;width:100%;aspect-ratio:1;line-height:0;pointer-events:none;-webkit-user-select:none;user-select:none}
+.bg-l{position:absolute;inset:0;display:block;font-style:normal}
+.bg-l>svg{display:block;width:100%;height:100%;overflow:visible;fill:#000;stroke:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter}
+.bg-shadow{transform-origin:50% 91%}
+.bg-shadow ellipse{fill:#4B2FD1;opacity:.16}
+@media (prefers-color-scheme:dark){.bg-shadow ellipse{fill:#000;opacity:.34}}
+.bg-fig{transform-origin:50% 89.5%}
+.bg-arm-l{transform-origin:22% 58.5%}
+.bg-arm-r{transform-origin:78% 58.5%}
+.bg-eyes-happy,.bg-eyes-closed,.bg-mouth-open{opacity:0}
+
+/* ---------- Ruheposen ---------- */
+.p-winkt .bg-arm-r{transform:rotate(-100deg) scale(1.34)}
+.p-winkt .bg-mouth-open,.p-arme-hoch .bg-mouth-open,.p-tipps .bg-mouth-open{opacity:1}
+.p-winkt .bg-mouth-smile,.p-arme-hoch .bg-mouth-smile,.p-tipps .bg-mouth-smile{opacity:0}
+.p-froh .bg-eyes-happy,.p-arme-hoch .bg-eyes-happy{opacity:1}
+.p-froh .bg-eyes-open,.p-arme-hoch .bg-eyes-open{opacity:0}
+.p-arme-hoch .bg-arm-r,.p-tipps .bg-arm-r{transform:rotate(-100deg) scale(1.3)}
+.p-arme-hoch .bg-arm-l,.p-tipps .bg-arm-l{transform:rotate(100deg) scale(1.3)}
+.p-schild .bg-arm-r{transform:rotate(-84deg) scale(1.3)}
+/* Sitzen: Körper rückt tiefer, die Füße kommen nach vorn und nach außen */
+.p-sitzt .bg-arm,.p-sitzt .bg-trunk,.p-sitzt .bg-face{translate:0 5.5%}
+.p-sitzt .bg-foot{z-index:1}
+.p-sitzt .bg-foot-l{transform-origin:26.2% 85%;transform:translate(-3.5%,.5%) scale(1.16) rotate(7deg)}
+.p-sitzt .bg-foot-r{transform-origin:73.8% 85%;transform:translate(3.5%,.5%) scale(1.16) rotate(-7deg)}
+
+/* ---------- Bewegungen: .spielt.a-<name>, Start nach --bg-delay. fill-mode backwards: danach gilt wieder die Pose ---------- */
+.figur.spielt .bg-l{animation-delay:var(--bg-delay,0ms)!important;animation-fill-mode:backwards!important}
+
+/* Winken (1,8 s) */
+.a-winken .bg-arm-r{animation:bg-winken-r 1800ms linear}
+.a-winken .bg-fig{animation:bg-neigen 1800ms linear}
+.a-winken .bg-mouth-open{animation:bg-an-18-81 1800ms steps(1,end)}
+.a-winken .bg-mouth-smile{animation:bg-aus-18-81 1800ms steps(1,end)}
+@keyframes bg-winken-r{0%{transform:rotate(0deg) scale(1);animation-timing-function:var(--bg-out)}
+  17.8%{transform:rotate(-100deg) scale(1.34);animation-timing-function:var(--bg-io)}
+  29.4%{transform:rotate(-76deg) scale(1.34);animation-timing-function:var(--bg-io)}
+  42.2%{transform:rotate(-108deg) scale(1.34);animation-timing-function:var(--bg-io)}
+  55%{transform:rotate(-76deg) scale(1.34);animation-timing-function:var(--bg-io)}
+  67.8%{transform:rotate(-108deg) scale(1.34);animation-timing-function:var(--bg-io)}
+  81%{transform:rotate(-90deg) scale(1.34);animation-timing-function:var(--bg-io)}
+  100%{transform:rotate(0deg) scale(1)}}
+@keyframes bg-neigen{0%{transform:rotate(0deg);animation-timing-function:var(--bg-out)}22%,78%{transform:rotate(3deg);animation-timing-function:var(--bg-io)}100%{transform:rotate(0deg)}}
+@keyframes bg-an-18-81{0%{opacity:0}17.8%{opacity:1}81%,100%{opacity:0}}
+@keyframes bg-aus-18-81{0%{opacity:1}17.8%{opacity:0}81%,100%{opacity:1}}
+
+/* Nicken mit frohen Augen (0,9 s, Pose froh) */
+.a-nicken .bg-fig{animation:bg-nicken 900ms linear}
+.a-nicken .bg-eyes-happy{animation:bg-an-ab-11 900ms steps(1,end)}
+.a-nicken .bg-eyes-open{animation:bg-aus-ab-11 900ms steps(1,end)}
+@keyframes bg-nicken{0%{transform:translateY(0) scale(1,1);animation-timing-function:var(--bg-out)}
+  22%{transform:translateY(3.5%) scale(1.05,.94);animation-timing-function:var(--bg-io)}
+  44%{transform:translateY(-2%) scale(.99,1.02);animation-timing-function:var(--bg-io)}
+  66%{transform:translateY(2.5%) scale(1.03,.96);animation-timing-function:var(--bg-io)}
+  100%{transform:translateY(0) scale(1,1)}}
+@keyframes bg-an-ab-11{0%{opacity:0}11%,100%{opacity:1}}
+@keyframes bg-aus-ab-11{0%{opacity:1}11%,100%{opacity:0}}
+
+/* Freuensprung (1,65 s, Pose froh) */
+.a-freuen .bg-fig{animation:bg-sprung 1650ms linear}
+.a-freuen .bg-shadow{animation:bg-sprung-schatten 1650ms linear}
+.a-freuen .bg-arm-r{animation:bg-jubel-r 1650ms linear}
+.a-freuen .bg-arm-l{animation:bg-jubel-l 1650ms linear}
+.a-freuen .bg-eyes-happy{animation:bg-an-ab-11 1650ms steps(1,end)}
+.a-freuen .bg-eyes-open{animation:bg-aus-ab-11 1650ms steps(1,end)}
+.a-freuen .bg-mouth-open{animation:bg-an-7-92 1650ms steps(1,end)}
+.a-freuen .bg-mouth-smile{animation:bg-aus-7-92 1650ms steps(1,end)}
+@keyframes bg-sprung{0%{transform:translateY(0) scale(1,1);animation-timing-function:var(--bg-io)}
+  10.9%{transform:translateY(0) scale(1.07,.9);animation-timing-function:var(--bg-out)}
+  30.3%{transform:translateY(-9.5%) scale(.96,1.06);animation-timing-function:var(--bg-fall)}
+  47.9%{transform:translateY(0) scale(1.09,.89);animation-timing-function:var(--bg-out)}
+  61.8%{transform:translateY(-4%) scale(.98,1.03);animation-timing-function:var(--bg-fall)}
+  72.7%{transform:translateY(0) scale(1.04,.95);animation-timing-function:var(--bg-out)}
+  88%,100%{transform:translateY(0) scale(1,1)}}
+@keyframes bg-sprung-schatten{0%{transform:scale(1)}10.9%{transform:scale(1.04)}30.3%{transform:scale(.76)}47.9%{transform:scale(1.06)}61.8%{transform:scale(.9)}72.7%,100%{transform:scale(1)}}
+@keyframes bg-jubel-r{0%{transform:rotate(0deg) scale(1);animation-timing-function:var(--bg-io)}10.9%{transform:rotate(14deg) scale(1);animation-timing-function:var(--bg-out)}
+  27.9%{transform:rotate(-104deg) scale(1.3);animation-timing-function:var(--bg-io)}42.4%{transform:rotate(-84deg) scale(1.3);animation-timing-function:var(--bg-io)}
+  57%{transform:rotate(-106deg) scale(1.3);animation-timing-function:var(--bg-io)}74%{transform:rotate(-96deg) scale(1.3);animation-timing-function:var(--bg-io)}100%{transform:rotate(0deg) scale(1)}}
+@keyframes bg-jubel-l{0%{transform:rotate(0deg) scale(1);animation-timing-function:var(--bg-io)}10.9%{transform:rotate(-14deg) scale(1);animation-timing-function:var(--bg-out)}
+  27.9%{transform:rotate(104deg) scale(1.3);animation-timing-function:var(--bg-io)}42.4%{transform:rotate(84deg) scale(1.3);animation-timing-function:var(--bg-io)}
+  57%{transform:rotate(106deg) scale(1.3);animation-timing-function:var(--bg-io)}74%{transform:rotate(96deg) scale(1.3);animation-timing-function:var(--bg-io)}100%{transform:rotate(0deg) scale(1)}}
+@keyframes bg-an-7-92{0%{opacity:0}7%{opacity:1}92%,100%{opacity:0}}
+@keyframes bg-aus-7-92{0%{opacity:1}7%{opacity:0}92%,100%{opacity:1}}
+
+/* Neue Wort-IQ-Stufe: Sprung, dann Winken (2 s, Pose froh) */
+.a-sprung-winken .bg-fig{animation:bg-sprung-kurz 2000ms linear}
+.a-sprung-winken .bg-shadow{animation:bg-sprung-kurz-schatten 2000ms linear}
+.a-sprung-winken .bg-arm-r{animation:bg-sprung-winken-r 2000ms linear}
+.a-sprung-winken .bg-arm-l{animation:bg-sprung-winken-l 2000ms linear}
+.a-sprung-winken .bg-eyes-happy{animation:bg-an-ab-11 2000ms steps(1,end)}
+.a-sprung-winken .bg-eyes-open{animation:bg-aus-ab-11 2000ms steps(1,end)}
+.a-sprung-winken .bg-mouth-open{animation:bg-an-7-92 2000ms steps(1,end)}
+.a-sprung-winken .bg-mouth-smile{animation:bg-aus-7-92 2000ms steps(1,end)}
+@keyframes bg-sprung-kurz{0%{transform:translateY(0) scale(1,1);animation-timing-function:var(--bg-io)}7%{transform:translateY(0) scale(1.07,.9);animation-timing-function:var(--bg-out)}
+  20%{transform:translateY(-10%) scale(.96,1.06);animation-timing-function:var(--bg-fall)}31%{transform:translateY(0) scale(1.08,.9);animation-timing-function:var(--bg-out)}42%,100%{transform:translateY(0) scale(1,1)}}
+@keyframes bg-sprung-kurz-schatten{0%{transform:scale(1)}7%{transform:scale(1.04)}20%{transform:scale(.76)}31%{transform:scale(1.06)}42%,100%{transform:scale(1)}}
+@keyframes bg-sprung-winken-r{0%{transform:rotate(0deg) scale(1);animation-timing-function:var(--bg-io)}7%{transform:rotate(14deg) scale(1);animation-timing-function:var(--bg-out)}
+  20%{transform:rotate(-104deg) scale(1.34);animation-timing-function:var(--bg-io)}33%{transform:rotate(-76deg) scale(1.34);animation-timing-function:var(--bg-io)}
+  47%{transform:rotate(-108deg) scale(1.34);animation-timing-function:var(--bg-io)}60%{transform:rotate(-76deg) scale(1.34);animation-timing-function:var(--bg-io)}
+  73%{transform:rotate(-106deg) scale(1.34);animation-timing-function:var(--bg-io)}85%{transform:rotate(-96deg) scale(1.34);animation-timing-function:var(--bg-io)}100%{transform:rotate(0deg) scale(1)}}
+@keyframes bg-sprung-winken-l{0%{transform:rotate(0deg) scale(1);animation-timing-function:var(--bg-io)}7%{transform:rotate(-14deg) scale(1);animation-timing-function:var(--bg-out)}
+  20%{transform:rotate(104deg) scale(1.3);animation-timing-function:var(--bg-io)}40%,100%{transform:rotate(0deg) scale(1)}}
+
+/* Rastplatz: sitzend winken (1,8 s, Pose sitzt) */
+.a-sitz-winken .bg-arm-r{animation:bg-winken-r 1800ms linear}
+.a-sitz-winken .bg-mouth-open{animation:bg-an-18-81 1800ms steps(1,end)}
+.a-sitz-winken .bg-mouth-smile{animation:bg-aus-18-81 1800ms steps(1,end)}
+
+/* Wiedersehen: kleines Nicken, dann Blinzeln (1,2 s) - bewusst kein zweites großes Winken */
+.a-hallo .bg-fig{animation:bg-nicken 800ms linear}
+.a-hallo .bg-eyes-closed{animation:bg-zu-ende 1200ms steps(1,end)}
+.a-hallo .bg-eyes-open{animation:bg-auf-ende 1200ms steps(1,end)}
+@keyframes bg-zu-ende{0%{opacity:0}74%{opacity:1}87%,100%{opacity:0}}
+@keyframes bg-auf-ende{0%{opacity:1}74%{opacity:0}87%,100%{opacity:1}}
+
+
+/* ==================== Bühne im Hero ==================== */
+.hero>.hero-text{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.buehne{order:-1;position:relative;width:100%;max-width:21rem;height:13.75rem;align-self:center;margin:-.5rem 0 1.25rem;--bt:clamp(2.3rem,12.6vw,3rem)}
+.bruecke{position:absolute;left:0;right:0;bottom:.5rem;height:4.6rem;display:flex;justify-content:center;align-items:flex-start;gap:.25rem}
+.bruecke i{position:relative;display:grid;place-items:center;width:var(--bt);height:var(--bt);border-radius:28%;font:700 calc(var(--bt)*.58)/1 var(--f-kopf);font-style:normal;color:#fff;background:linear-gradient(#7455FA,#6442F2);box-shadow:0 5px 0 #4B2FD1,0 12px 16px -8px rgba(75,47,209,.55);translate:0 var(--y);rotate:var(--r)}
+.bruecke i::after{content:attr(data-b)}
+.bruecke i:nth-child(n+4){background:linear-gradient(#2593D6,#1A80C0);box-shadow:0 5px 0 #136BA6,0 12px 16px -8px rgba(19,107,166,.55)}
+.bruecke i:nth-child(1){--y:1.45rem;--r:-15deg;--d:0ms}
+.bruecke i:nth-child(2){--y:.55rem;--r:-8deg;--d:120ms}
+.bruecke i:nth-child(3){--y:.05rem;--r:-2deg;--d:240ms}
+.bruecke i:nth-child(4){--y:.05rem;--r:2deg;--d:300ms}
+.bruecke i:nth-child(5){--y:.55rem;--r:8deg;--d:180ms}
+.bruecke i:nth-child(6){--y:1.45rem;--r:15deg;--d:60ms}
+/* Füße der Figur (89,5 % ihrer Höhe) stehen auf den mittleren Steinen */
+.figur-knopf{position:absolute;left:50%;bottom:calc(5.1rem - 10.5rem * .105 - 2px);width:10.5rem;height:10.5rem;margin:0 0 0 -5.25rem;padding:0;border:0;background:none;border-radius:40%;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.figur-knopf:disabled{cursor:default;color:inherit;opacity:1}
+.figur-knopf:focus-visible{outline:3px solid var(--akzent);outline-offset:2px;border-radius:40%}
+.figur-knopf .figur{pointer-events:none}
+.landung{display:block;transform-origin:50% 89.5%;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.figur-knopf:not(:disabled):active{transform:scale(.97)}
+.blase{position:absolute;margin:0;top:1.1rem;left:calc(50% + 3.4rem);max-width:7.5rem;padding:.35rem .75rem .4rem;font-weight:700;font-size:1rem;line-height:1.25;color:var(--tinte);background:var(--flaeche);border:2px solid var(--tinte);border-radius:1rem 1rem 1rem .2rem;transform-origin:0 100%;pointer-events:none}
+.funke{position:absolute;left:50%;top:45%;width:1.5rem;height:1.5rem;margin:-.75rem 0 0 -.75rem;display:grid;place-items:center;border-radius:28%;font:700 .9rem/1 var(--f-kopf);font-style:normal;color:#fff;background:#6442F2;pointer-events:none;z-index:2}
+.funke::after{content:attr(data-b)}
+.funke.f1{background:#1A80C0}
+.funke.f2{background:#FFAE2B;color:#2A2350}
+
+@media (min-width:52rem){
+  .buehne{max-width:25rem;height:15.5rem;align-self:flex-start;--bt:3.4rem;margin:-1.5rem 0 1.75rem}
+  .bruecke{height:5.2rem}
+  .figur-knopf{width:12rem;height:12rem;margin-left:-6rem;bottom:calc(5.7rem - 12rem * .105 - 2px)}
+  .blase{left:calc(50% + 4rem)}
+}
+
+/* ==================== Mini-Rätsel: Jubel ==================== */
+.probe-jubel{width:7rem;margin:.25rem auto 0}
+.probe-jubel[hidden]{display:none}
+
+/* ==================== Nächstes Update ==================== */
+.naechstes{max-width:var(--breite);margin:0 auto;padding:1rem 1.25rem 3rem}
+.naechstes-karte{display:grid;justify-items:center;text-align:center;gap:.75rem;padding:1.5rem 1.25rem 1.75rem;border-radius:1.5rem;background:var(--flaeche);border:2px solid #6442F2;box-shadow:0 6px 0 #4B2FD1}
+.naechstes-figur{width:9.5rem}
+.marke-bald{display:inline-block;margin-bottom:.6rem;padding:.2rem .75rem .25rem;border-radius:99px;background:#5B36F0;color:#fff;font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
+.naechstes h2{font-size:clamp(1.5rem,5.5vw,2rem);margin-bottom:.5rem}
+.naechstes h2+p{color:var(--neben);max-width:34rem}
+@media (min-width:44rem){.naechstes-karte{grid-template-columns:auto 1fr;justify-items:start;text-align:left;align-items:center;column-gap:2rem;padding:1.75rem 2.25rem}}
+
+/* ==================== Abschluss: Figur sitzt über der Überschrift ==================== */
+.schluss-figur{width:8.5rem;margin:-1rem 0 -1rem}
+
+/* ==================== Kleine Bewegungen ==================== */
+.funktion,.galerie .telefon{transition:transform 200ms cubic-bezier(.23,1,.32,1)}
+@media (hover:hover) and (pointer:fine){
+  .funktion:hover,.galerie .telefon:hover{transform:translateY(-4px)}
+}
+.knopf{transition:transform 140ms cubic-bezier(.23,1,.32,1)}
+.knopf:active{transform:scale(.97)}
+
+/* Einblenden beim Scrollen: Klassen setzt nur script.js, ohne JavaScript ist alles sofort sichtbar */
+.rv{opacity:0;transform:translateY(22px)}
+.rv.da{opacity:1;transform:none;transition:opacity 500ms cubic-bezier(.23,1,.32,1),transform 500ms cubic-bezier(.23,1,.32,1)}
+.schritte li:nth-child(2),.funktion:nth-child(3n+2){transition-delay:70ms}
+.schritte li:nth-child(3),.funktion:nth-child(3n){transition-delay:140ms}
+
+@media (prefers-reduced-motion:no-preference){
+  /* Die Brücke baut sich Stein für Stein von außen nach innen, dann landet die Figur und winkt.
+     Läuft einmal, nur transform/opacity, ohne JavaScript. H1, Text und Bildschirmfoto werden nicht verzögert. */
+  .bruecke i{animation:stein 420ms cubic-bezier(.23,1,.32,1) var(--d) backwards}
+  .bruecke{animation:nachgeben 380ms cubic-bezier(.23,1,.32,1) 880ms}
+  .landung{animation:erscheinen 120ms linear 560ms backwards,landen 760ms linear 560ms backwards}
+  .buehne .figur{--bg-delay:1350ms}
+  .blase{animation:blase 260ms cubic-bezier(.23,1,.32,1) 1650ms backwards}
+  .angetippt .blase,.angetippt .landung,.angetippt .bruecke{animation:none}
+  .stempel{animation:stempeln 320ms cubic-bezier(.23,1,.32,1) 1200ms backwards}
+
+  .probe .geloest .k{animation:huepfen 460ms cubic-bezier(.45,0,.55,1) backwards}
+  .probe .geloest .k:nth-child(2){animation-delay:50ms}
+  .probe .geloest .k:nth-child(3){animation-delay:100ms}
+  .probe .geloest .k:nth-child(4){animation-delay:150ms}
+  .probe .geloest .k:nth-child(5){animation-delay:200ms}
+  .probe .geloest .k:nth-child(6){animation-delay:250ms}
+  .probe .geloest .k:nth-child(7){animation-delay:300ms}
+
+  .funktion.da .woche b::after{transform-origin:50% 100%;animation:balken 500ms cubic-bezier(.23,1,.32,1) 350ms backwards}
+}
+@keyframes stein{from{opacity:0;transform:translateY(-3.5rem) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes nachgeben{0%,100%{transform:translateY(0)}35%{transform:translateY(7px)}}
+@keyframes erscheinen{from{opacity:0}to{opacity:1}}
+@keyframes landen{0%{transform:translateY(-55%) scale(1,1);animation-timing-function:cubic-bezier(.55,0,.8,.5)}
+  44%{transform:translateY(0) scale(1,1);animation-timing-function:cubic-bezier(.23,1,.32,1)}
+  57%{transform:translateY(0) scale(1.09,.88);animation-timing-function:cubic-bezier(.23,1,.32,1)}
+  76%{transform:translateY(-4%) scale(.97,1.04);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  100%{transform:translateY(0) scale(1,1)}}
+@keyframes blase{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@keyframes stempeln{from{opacity:0;transform:rotate(-8deg) scale(1.35)}to{opacity:.95;transform:rotate(-8deg) scale(1)}}
+@keyframes huepfen{40%{transform:translateY(-9px)}}
+@keyframes balken{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+@media print{.buehne,.schluss-figur,.naechstes-figur{display:none}.rv{opacity:1;transform:none}}
